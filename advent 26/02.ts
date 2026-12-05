@@ -1,6 +1,6 @@
 import fs from "node:fs";
 
-const trip = fs.readFileSync("./02.txt", "utf8");
+const trip = fs.readFileSync("./02.txt", "utf8").split("");
 
 const getDistance = (current: number, next: number) => {
   switch (true) {
@@ -8,18 +8,14 @@ const getDistance = (current: number, next: number) => {
       return next;
     case next > current:
       return next - current;
-    case next === current:
-      return 6;
-    case next < current:
-      return next - current + 6;
     default:
-      return 0;
+      return next - current + 6;
   }
 };
 
 const lights = ["r", "o", "y", "g", "b", "v"];
 
-const calculateTrip = (instruction: string) => {
+const calculateTrip = (instruction: string[]) => {
   let current = lights[0];
   let [next, ...rest] = instruction;
   let totalDistance = 0;
@@ -35,9 +31,6 @@ const calculateTrip = (instruction: string) => {
 console.log(calculateTrip(trip));
 
 const idealOrder = ["r", "v", "b", "g", "y", "o"];
-const longestTrip = trip
-  .split("")
-  .toSorted((a, b) => idealOrder.indexOf(a) - idealOrder.indexOf(b))
-  .join("");
+const longestTrip = trip.toSorted((a, b) => idealOrder.indexOf(a) - idealOrder.indexOf(b));
 
 console.log(calculateTrip(longestTrip));
